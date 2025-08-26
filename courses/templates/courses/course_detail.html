@@ -1,0 +1,12 @@
+{% extends 'courses/base.html' %}
+{% block title %}{{ course.title }}{% endblock %}
+{% block content %}
+<h2>{{ course.title }}</h2>
+<ul class="list-group mb-3">
+  <li class="list-group-item"><strong>Instructor:</strong> {{ course.instructor }}</li>
+  <li class="list-group-item"><strong>Level:</strong> {{ course.get_level_display }}</li>
+  <li class="list-group-item"><strong>Duration:</strong> {{ course.duration }} hours</li>
+  <li class="list-group-item"><strong>Created:</strong> {{ course.created_at }}</li>
+</ul>
+<a class="btn btn-outline-secondary" href="{% url 'courses:course_list' %}">Back to list</a>
+{% endblock %}
